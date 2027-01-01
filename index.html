@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ErMotion Studio</title>
+<link rel="stylesheet" href="src/renderer/studio.css">
+<link rel="stylesheet" href="src/renderer/dashboard.css">
+<script defer src="src/renderer/engine.js"></script>
+<script defer src="src/shared/auto-animate.js"></script>
+<script defer src="src/renderer/demo.js"></script>
+<script defer src="src/renderer/psd-import.js"></script>
+<script defer src="src/shared/project-model.js"></script>
+<script defer src="src/renderer/project-library.js"></script>
+<script defer src="src/renderer/studio.js"></script>
+<script defer src="src/renderer/studio-projects.js"></script>
+<script defer src="src/renderer/dashboard.js"></script>
+</head>
+<body>
+<div id="dashboard" class="dashboard">
+  <aside class="dashboard-sidebar" aria-label="Ruang kerja">
+    <div class="brand dashboard-brand"><span class="logo" data-icon="logo"></span><strong>ErMotion<span class="brand-dot">.</span></strong><span class="studio-tag">STUDIO</span></div>
+    <nav class="dashboard-nav" aria-label="Navigasi utama">
+      <button data-page="home" aria-current="page"><span data-icon="home"></span><span>Home</span></button>
+      <button data-page="projects"><span data-icon="folder"></span><span>All Projects</span></button>
+      <button data-page="templates"><span data-icon="grid"></span><span>Templates</span></button>
+      <button data-page="assets"><span data-icon="layers"></span><span>Asset Library</span></button>
+      <button data-page="ai"><span data-icon="spark"></span><span>ErAi Assistant</span></button>
+      <button data-page="queue"><span data-icon="timeline"></span><span>Render Queue</span></button>
+      <button data-page="trash"><span data-icon="trash"></span><span>Trash</span></button>
+    </nav>
+    <div class="dashboard-sidebar-footer">
+      <button data-page="settings"><span data-icon="settings"></span><span>Settings</span></button>
+      <div class="workspace-location"><i></i> Ruang kerja lokal</div>
+    </div>
+  </aside>
+  <main class="dashboard-main">
+    <header class="dashboard-header"><h1 id="dashboard-title" tabindex="-1">Home</h1><button id="dashboard-new" class="button" data-dashboard="new" hidden><span data-icon="plus"></span>New Project</button></header>
+    <div id="home-shortcuts">
+      <section class="dashboard-hero" aria-labelledby="dashboard-hero-title">
+        <div class="hero-copy"><h2 id="dashboard-hero-title">Mulai proyek baru</h2><p>Buat komposisi dan hidupkan desain dengan keyframe.</p>
+          <button class="button primary" data-dashboard="new"><span data-icon="plus"></span>New Project</button></div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-stage"><div class="hero-orbit"></div><div class="hero-shape"></div><i></i><i></i><i></i><i></i></div>
+          <div class="hero-timeline"><span></span><span></span><span></span><i></i></div>
+        </div>
+      </section>
+      <div class="dashboard-shortcuts" aria-label="Aksi cepat">
+        <button data-dashboard="import"><span class="shortcut-icon" data-icon="upload"></span><span><strong>Import Project</strong><small>Buka berkas .ermotion</small></span><span class="shortcut-arrow" data-icon="arrow"></span></button>
+        <button data-page="templates"><span class="shortcut-icon" data-icon="grid"></span><span><strong>Motion Templates</strong><small>Mulai dari komposisi siap edit</small></span><span class="shortcut-arrow" data-icon="arrow"></span></button>
+        <button data-page="ai"><span class="shortcut-icon" data-icon="spark"></span><span><strong>Create with ErAi</strong><small>Buat animasi dari instruksi</small></span><span class="shortcut-arrow" data-icon="arrow"></span></button>
+      </div>
+    </div>
+    <section id="projects-section" aria-labelledby="projects-title">
+      <div class="projects-toolbar">
+        <h2 id="projects-title">Recent Projects</h2>
+        <div class="projects-controls">
+          <label class="project-search"><span data-icon="zoom"></span><input type="search" id="project-search" placeholder="Cari proyek…" aria-label="Cari proyek"></label>
+          <select id="project-sort" aria-label="Urutkan proyek"><option value="updated">Terakhir diedit</option><option value="oldest">Terlama diedit</option><option value="name">Nama A–Z</option><option value="size">Ukuran terbesar</option><option value="duration">Durasi terpanjang</option></select>
+          <div class="project-view" role="group" aria-label="Tampilan proyek"><button class="bare icon-only" data-dashboard="view-grid" data-icon="grid" title="Grid view" aria-label="Grid view" aria-pressed="true"></button><button class="bare icon-only" data-dashboard="view-list" data-icon="list" title="List view" aria-label="List view" aria-pressed="false"></button></div>
+        </div>
+      </div>
+      <div id="project-items" aria-live="polite" aria-busy="true"></div>
+    </section>
+    <section id="dashboard-panel" hidden></section>
+  </main>
+</div>
+<div class="app" id="editor" hidden>
+<header class="topbar">
+  <div class="brand editor-brand"><button class="bare" data-action="back-home" title="Back to Home"><span data-icon="back"></span><span>Home</span></button><span class="separator"></span><span class="logo" data-icon="logo"></span><strong>ErMotion<span class="brand-dot">.</span></strong></div>
+  <div class="project-title"><button class="bare project-button" data-action="settings" title="Pengaturan komposisi"><span data-icon="folder"></span><span id="project-name"></span><span data-icon="chevron"></span></button><span id="saved" role="status" aria-live="polite" title="Status penyimpanan lokal"></span></div>
+  <div class="header-actions">
+    <button class="button icon-only" data-action="undo" title="Urungkan (Ctrl+Z)" aria-label="Urungkan" data-icon="undo"></button>
+    <button class="button icon-only" data-action="redo" title="Ulangi (Ctrl+Shift+Z)" aria-label="Ulangi" data-icon="redo"></button>
+    <span class="separator"></span>
+    <button class="button" data-action="import" title="Impor (Ctrl+I)"><span data-icon="upload"></span><span>Impor</span></button>
+    <button class="button primary" data-action="export" title="Ekspor (Ctrl+M)"><span data-icon="export"></span><span>Ekspor</span></button>
+  </div>
+</header>
+<main class="workspace">
+  <aside class="panel layers-panel" aria-label="Panel layer">
+    <div class="panel-head"><span data-icon="layers"></span><h2>Layer</h2><span class="counter" id="layer-count"></span><button class="bare icon-only" data-action="import" data-icon="plus" title="Impor desain" aria-label="Impor desain"></button></div>
+    <div id="layers" class="layer-list"></div>
+    <div class="layer-bottom"><button class="button wide" data-action="import"><span data-icon="plus"></span>Impor desain</button><p>Photoshop / CorelDRAW / SVG</p></div>
+  </aside>
+  <section class="viewer panel" aria-label="Pratinjau komposisi">
+    <div class="panel-head viewer-head"><span data-icon="monitor"></span><h2>Komposisi</h2><span class="separator"></span><span id="canvas-size" class="technical"></span><button class="bare icon-only push" data-action="fit" data-icon="fit" aria-label="Sesuaikan tampilan" title="Sesuaikan tampilan"></button></div>
+    <div id="viewport" class="viewport"><div id="artboard" class="artboard"></div></div>
+    <div class="viewer-controls"><div class="zoom-control"><span data-icon="zoom"></span><select id="zoom" aria-label="Zoom komposisi"><option value="fit">Fit</option><option value=".25">25%</option><option value=".5">50%</option><option value="1">100%</option><option value="2">200%</option></select></div><div class="transport"><button class="bare icon-only" data-action="start" data-icon="start" aria-label="Ke awal" title="Ke awal"></button><button class="button play" data-action="play" aria-label="Putar" title="Putar / jeda (Spasi)" data-icon="play"></button><button class="bare icon-only" data-action="end" data-icon="end" aria-label="Ke akhir" title="Ke akhir"></button></div><button class="bare icon-only is-on" data-action="loop" data-icon="loop" aria-pressed="true" aria-label="Ulangi pemutaran" title="Ulangi pemutaran"></button></div>
+  </section>
+  <aside class="panel inspector-panel" aria-label="Panel properti">
+    <div class="panel-head"><span data-icon="sliders"></span><h2 id="inspector-title">Properti</h2><button class="bare icon-only push" data-action="layer-menu" data-icon="more" aria-label="Aksi layer" title="Aksi layer"></button></div>
+    <div class="inspector-body">
+      <div id="layer-info"></div>
+      <div class="inspector-tabs" role="tablist" aria-label="Editor properti"><button id="tab-transform" data-action="transform" role="tab" aria-controls="transform-panel" aria-selected="true">Transformasi</button><button id="tab-curve" data-action="curve" role="tab" aria-controls="curve-panel" aria-selected="false" tabindex="-1">Kurva easing</button><button id="tab-auto" data-action="auto" role="tab" aria-controls="auto-panel" aria-selected="false" tabindex="-1">Auto Animate</button></div>
+      <div id="transform-panel" role="tabpanel" aria-labelledby="tab-transform"></div>
+      <div id="curve-panel" role="tabpanel" aria-labelledby="tab-curve" hidden></div>
+      <div id="auto-panel" class="auto-panel" role="tabpanel" aria-labelledby="tab-auto" hidden>
+        <div class="auto-controls">
+          <div class="auto-preview-actions">
+            <p id="auto-status" class="note" role="status">Pilih gaya untuk pratinjau.</p>
+            <div class="auto-actions"><button class="bare" data-action="cancel-auto" disabled>Batal</button><button class="button primary" data-action="apply-auto" disabled>Terapkan</button></div>
+          </div>
+          <div class="auto-timing">
+            <label for="auto-duration">Durasi per layer (dtk)<input id="auto-duration" data-auto-time="duration" type="number" inputmode="decimal" min="0.01" max="120" step="0.01" placeholder="—"></label>
+            <label for="auto-gap">Jeda antar-layer (dtk)<input id="auto-gap" data-auto-time="gap" type="number" inputmode="decimal" min="0" max="120" step="0.01" placeholder="—" title="Jeda antara waktu mulai tiap layer"></label>
+            <button class="bare icon-only" data-action="reset-auto-timing" data-icon="undo" aria-label="Reset pengaturan waktu" title="Pakai waktu bawaan gaya" disabled></button>
+          </div>
+          <p id="auto-timing-note" class="note" role="status" hidden></p>
+        </div>
+        <div class="auto-filter"><select id="auto-category" aria-label="Kategori Auto Animate"></select></div>
+        <div id="auto-styles" class="auto-styles"></div>
+      </div>
+    </div>
+  </aside>
+</main>
+<section class="panel timeline" aria-label="Linimasa animasi">
+  <div class="panel-head timeline-head"><span data-icon="timeline"></span><h2>Timeline</h2><span class="separator"></span><output id="timecode" class="timecode"></output><span id="time-end" class="technical duration"></span><div class="timeline-actions"><button class="bare icon-only" data-action="prev" data-icon="left" title="Keyframe sebelumnya (↑)" aria-label="Keyframe sebelumnya" aria-keyshortcuts="ArrowUp"></button><button class="button" data-action="add-key" title="Tambah keyframe (Alt+K)" aria-label="Tambah keyframe" aria-keyshortcuts="Alt+K"><span data-icon="diamond"></span><span>Keyframe</span></button><button class="bare icon-only" data-action="next" data-icon="right" title="Keyframe berikutnya (↓)" aria-label="Keyframe berikutnya" aria-keyshortcuts="ArrowDown"></button><span class="separator"></span><button class="bare icon-only" data-action="curve" data-icon="curve" title="Editor kurva" aria-label="Editor kurva"></button><div class="timeline-zoom"><span data-icon="zoom"></span><input id="timeline-zoom" type="range" min="1" max="5" step=".25" value="1" aria-label="Zoom timeline"></div></div></div>
+  <div class="timeline-scroll" id="timeline-scroll"><div id="timeline-grid"></div></div>
+</section>
+<footer class="statusbar"><span><i></i><span id="status-label">Ruang kerja lokal</span></span><span class="status-right"><span id="footer-meta" class="technical"></span><button class="bare" data-action="help" title="Panduan pintasan (F1)" aria-keyshortcuts="F1"><span data-icon="help"></span>Panduan</button></span></footer>
+</div>
+<input id="file-input" type="file" accept=".psd,.svg,.cdr,.ermotion,.json" hidden>
+<input id="audio-file-input" type="file" accept=".mp3,.wav,.ogg,.m4a,.webm,.flac,.aac,.opus" hidden>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+

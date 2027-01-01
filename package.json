@@ -1,0 +1,57 @@
+{
+  "name": "ermotion-studio",
+  "productName": "ErMotion Studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Editor animasi 2D untuk desain Photoshop, CorelDRAW, dan SVG",
+  "main": "src/main/desktop-main.mjs",
+  "scripts": {
+    "start": "node src/server/server.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "build:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "studio.ermotion.desktop",
+    "artifactName": "ErMotion-Studio.exe",
+    "files": [
+      "index.html",
+      "src/main/**",
+      "src/server/**",
+      "src/shared/**",
+      "src/renderer/**",
+      "!src/server/corel-import.js",
+      "!node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe"
+    ],
+    "extraResources": [
+      {
+        "from": "src/server/corel-import.js",
+        "to": "corel-import.js"
+      }
+    ],
+    "win": {
+      "icon": "assets/desktop-icon.ico",
+      "signExecutable": false,
+      "extraResources": [
+        {
+          "from": "node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe",
+          "to": "ffmpeg.exe"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "eslint": "9.39.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "ag-psd": "34.4.5",
+    "mediabunny": "1.66.8"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0"
+  }
+}

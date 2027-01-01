@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "module": "NodeNext",
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM"],
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src/shared/auto-animate.js",
+    "src/shared/project-model.js",
+    "src/shared/project-types.d.ts",
+    "src/main/project-store.mjs",
+    "src/main/project-preload.cjs",
+    "src/renderer/project-library.js"
+  ]
+}
